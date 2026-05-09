@@ -1,0 +1,32 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:        log_Delinquency   R-squared:                       0.849
+Model:                            OLS   Adj. R-squared:                  0.839
+Method:                 Least Squares   F-statistic:                     91.07
+Date:                Sat, 09 May 2026   Prob (F-statistic):           1.58e-49
+Time:                        02:37:47   Log-Likelihood:                 4.6960
+No. Observations:                 139   AIC:                             8.608
+Df Residuals:                     130   BIC:                             35.02
+Df Model:                           8                                         
+Covariance Type:            nonrobust                                         
+===================================================================================
+                      coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------
+const               1.6903      0.156     10.853      0.000       1.382       1.998
+UNRATE             -0.0458      0.041     -1.114      0.268      -0.127       0.036
+UNRATE_lag1         0.1937      0.043      4.518      0.000       0.109       0.278
+MORTGAGE30US       -0.1856      0.014    -13.170      0.000      -0.213      -0.158
+HPI_Growth         -0.0234      0.018     -1.310      0.192      -0.059       0.012
+HPI_Growth_lag1    -0.0262      0.018     -1.463      0.146      -0.062       0.009
+GDPGrowth          -0.0285      0.009     -3.322      0.001      -0.045      -0.012
+D_Crisis           -0.0340      0.087     -0.388      0.698      -0.207       0.139
+D_Covid            -0.7426      0.110     -6.725      0.000      -0.961      -0.524
+==============================================================================
+Omnibus:                        0.482   Durbin-Watson:                   0.321
+Prob(Omnibus):                  0.786   Jarque-Bera (JB):                0.633
+Skew:                          -0.090   Prob(JB):                        0.729
+Kurtosis:                       2.723   Cond. No.                         96.3
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.

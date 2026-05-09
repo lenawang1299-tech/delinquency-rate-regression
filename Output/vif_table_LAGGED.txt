@@ -1,0 +1,13 @@
+=======================================================
+VARIANCE INFLATION FACTORS
+Threshold: VIF ≥ 5 flagged as concern
+=======================================================
+       Variable    VIF         Flag
+         UNRATE 12.400 SEVERE (≥10)
+    UNRATE_lag1 13.452 SEVERE (≥10)
+   MORTGAGE30US  1.358      OK (<5)
+     HPI_Growth 17.105 SEVERE (≥10)
+HPI_Growth_lag1 17.296 SEVERE (≥10)
+      GDPGrowth  3.433      OK (<5)
+       D_Crisis  1.646      OK (<5)
+        D_Covid  1.385      OK (<5)
