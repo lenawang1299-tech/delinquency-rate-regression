@@ -22,13 +22,17 @@ df = pd.read_excel('data/Econ318_RawData_Paper.xlsx')
 df['log_Delinquency'] = np.log(df['Delinquency'])
 df['log_UNRATE'] = np.log(df['UNRATE'])
 df['log_MORTGAGE30US'] = np.log(df['MORTGAGE30US'])
+df['log_Delinquency_lag1'] = df['log_Delinquency'].shift(1)
+
+# Drop first row (1991Q1) — NaN from lagging; effective n=139
+df = df.iloc[1:].reset_index(drop=True)
 
 # ----------------------------
 # 1. SCATTER PLOT (X vs Y)
 # ----------------------------
 # Define variables
 Y_var = 'Delinquency'
-X_vars = ['UNRATE', 'MORTGAGE30US', 'HPI_Growth', 'GDPGrowth','D_Crisis', 'D_Covid']
+X_vars = ['log_Delinquency_lag1', 'UNRATE', 'MORTGAGE30US', 'HPI_Growth', 'GDPGrowth', 'D_Crisis', 'D_Covid']
 
 Y_var_log = 'log_Delinquency'
 
@@ -62,7 +66,7 @@ for i, var in enumerate(vars_no_dummy):
 axes[-1].axis('off')
 
 plt.tight_layout()
-plt.savefig('figures/01_histograms.png', dpi=150, bbox_inches='tight')
+plt.savefig('figures/01_histograms_LAGDV.png', dpi=150, bbox_inches='tight')
 plt.close()
 
 
@@ -89,15 +93,15 @@ axes = axes.flatten()
 
 for i, var in enumerate(vars_no_dummy):
     axes[i].plot(df['observation_date'], df[var])
-    axes[i].axvspan(crisis_start, crisis_end, alpha=0.15, color='red', label='Financial Crisis')
-    axes[i].axvspan(covid_start, covid_end, alpha=0.15, color='blue', label='COVID period')
+    axes[i].axvspan(crisis_start, crisis_end)
+    axes[i].axvspan(covid_start, covid_end)
 
 # Hide the unused 6th subplot
 axes[5].axis('off')
 
 plt.suptitle('Time Series: 1991Q1 – 2025Q4')
 plt.tight_layout()
-plt.savefig('figures/02_time_series.png', dpi=150, bbox_inches='tight')
+plt.savefig('figures/02_time_series_LAGDV.png', dpi=150, bbox_inches='tight')
 plt.close()
 
 
@@ -106,7 +110,7 @@ plt.close()
 # ----------------------------
 corr_matrix = df[X_vars].corr().round(3)
 
-save_text(corr_matrix.to_string(), 'correlation_matrix.txt')
+save_text(corr_matrix.to_string(), 'correlation_matrix_LAGDV.txt')
 
 plt.figure(figsize=(8, 6))
 sns.heatmap(corr_matrix, annot=True, fmt='.2f', cmap='RdBu_r',
@@ -114,7 +118,7 @@ sns.heatmap(corr_matrix, annot=True, fmt='.2f', cmap='RdBu_r',
             cbar_kws={'label': 'Correlation'})
 plt.title('Correlation Matrix')
 plt.tight_layout()
-plt.savefig('figures/03_correlation_heatmap.png', dpi=150, bbox_inches='tight')
+plt.savefig('figures/03_correlation_heatmap_LAGDV.png', dpi=150, bbox_inches='tight')
 plt.close()
 
 
@@ -147,7 +151,7 @@ vif_text = "\n".join([
     "=" * 55,
     vif_data.to_string(index=False),
 ])
-save_text(vif_text, 'vif_table.txt')
+save_text(vif_text, 'vif_table_LAGDV.txt')
 
 
 # ----------------------------
@@ -159,7 +163,7 @@ y = df[Y_var_log]
 # y = df[Y_var]
 
 model = sm.OLS(y, X).fit()
-save_text(str(model.summary()), 'model1_ols_summary.txt')
+save_text(str(model.summary()), 'model1_ols_summary_LAGDV.txt')
 
 # ----------------------------
 # 4. RESIDUAL PLOT
@@ -173,7 +177,7 @@ plt.axhline(0, linestyle='--')
 plt.xlabel('Fitted values')
 plt.ylabel('Residuals')
 plt.title('Residual Plot')
-plt.savefig('figures/04_residual_plot.png', dpi=150, bbox_inches='tight')
+plt.savefig('figures/04_residual_plot_LAGDV.png', dpi=150, bbox_inches='tight')
 plt.close()
 
 # ----------------------------
@@ -181,7 +185,7 @@ plt.close()
 # ----------------------------
 sm.qqplot(residuals, line='s')
 plt.title('QQ Plot')
-plt.savefig('figures/05_qq_plot.png', dpi=150, bbox_inches='tight')
+plt.savefig('figures/05_qq_plot_LAGDV.png', dpi=150, bbox_inches='tight')
 plt.close()
 
 
@@ -238,7 +242,7 @@ hetero_text = "\n".join([
     "=" * 80,
     comparison.to_string(),
 ])
-save_text(hetero_text, 'heteroscedasticity_tests.txt')
+save_text(hetero_text, 'heteroscedasticity_tests_LAGDV.txt')
 
 
 
@@ -254,7 +258,7 @@ model2_text = "\n".join([
     "=" * 75,
     str(model_2.summary()),
 ])
-save_text(model2_text, 'model2_hc3_summary.txt')
+save_text(model2_text, 'model2_hc3_summary_LAGDV.txt')
 
 
 
@@ -292,30 +296,29 @@ autocorr_text = "\n".join([
     f"  F-statistic:   {bg_f:.4f}",
     f"  F p-value:     {bg_fp:.6f}",
 ])
-save_text(autocorr_text, 'autocorrelation_tests.txt')
+save_text(autocorr_text, 'autocorrelation_tests_LAGDV.txt')
 
 # --- Residual time series plot ---
 fig, axes = plt.subplots(1, 2, figsize=(14, 4))
 axes[0].plot(df['observation_date'], model_log.resid)
-axes[0].axhline(0, color='black', linewidth=0.8, linestyle='--')
+axes[0].axhline(0, linestyle='--')
 axes[0].set_title('Residuals Over Time')
 axes[0].set_xlabel('Date')
 axes[0].set_ylabel('Residual')
-axes[0].grid(True, alpha=0.3)
+axes[0].grid(True)
 
 # Residuals vs. lagged residuals (visualizes AR(1) structure)
 resid_lag = model_log.resid.shift(1)
-axes[1].scatter(resid_lag, model_log.resid, alpha=0.6, s=22, color='#8B0000',
-                edgecolor='black', linewidth=0.3)
-axes[1].axhline(0, color='black', linewidth=0.5, linestyle=':')
-axes[1].axvline(0, color='black', linewidth=0.5, linestyle=':')
+axes[1].scatter(resid_lag, model_log.resid)
+axes[1].axhline(0, linestyle=':')
+axes[1].axvline(0, linestyle=':')
 rho = model_log.resid.autocorr(lag=1)
 axes[1].set_title(f'Residual vs. Lagged Residual (ρ̂ = {rho:.3f})')
 axes[1].set_xlabel('Residual at t-1')
 axes[1].set_ylabel('Residual at t')
 
 plt.tight_layout()
-plt.savefig('figures/06_autocorrelation_diagnostics.png', dpi=150, bbox_inches='tight')
+plt.savefig('figures/06_autocorrelation_diagnostics_LAGDV.png', dpi=150, bbox_inches='tight')
 plt.close()
 
 # --- Cochrane-Orcutt correction ---
@@ -361,7 +364,7 @@ else:
 dw_after = durbin_watson(model_3.resid)
 co_lines.append(f"\n  Model 3 Durbin-Watson statistic: {dw_after:.4f}")
 
-save_text("\n".join(co_lines), 'cochrane_orcutt.txt')
+save_text("\n".join(co_lines), 'cochrane_orcutt_LAGDV.txt')
 
 # --- Side-by-side comparison: Model 2 (HC3) vs Model 3 (Cochrane-Orcutt) ---
 model_2 = sm.OLS(y, X).fit(cov_type='HC3')
@@ -383,4 +386,4 @@ comp_lines.extend([
     f"  R² Model 2: {model_log.rsquared:.4f}            →   R² Model 3: {model_3.rsquared:.4f}",
     f"  Note: Model 3 R² is on quasi-differenced data and not directly comparable to Model 2.",
 ])
-save_text("\n".join(comp_lines), 'model_comparison.txt')
+save_text("\n".join(comp_lines), 'model_comparison_LAGDV.txt')
