@@ -4,7 +4,7 @@ An econometric study of quarterly single-family residential mortgage delinquency
 
 The project tests whether unemployment, mortgage rates, house-price growth, and real GDP growth help explain delinquency, while accounting for the 2008 financial crisis and the COVID-19 forbearance period. It includes a reproducible Python pipeline, regression diagnostics, robustness checks, publication-ready figures, and the accompanying research paper.
 
-![Mortgage delinquency and macroeconomic time series](Figures/02_time_series.png)
+![Mortgage delinquency and macroeconomic time series](figures/02_time_series.png)
 
 ## Key findings
 
@@ -33,7 +33,7 @@ ln(Delinquency) = 1.7734
 | HPI growth | −0.0491 | 0.0118 | Faster price growth is associated with lower delinquency |
 | COVID forbearance period | −0.7824 | 0.1821 | Reported delinquency was substantially lower during the indicator period |
 
-Adjusted R² = **0.8078**; n = **140** quarterly observations. Full estimates are in [`Output/final_results_table.txt`](Output/final_results_table.txt).
+Adjusted R² = **0.8078**; n = **140** quarterly observations. Full estimates are in [`output/final_results_table.txt`](output/final_results_table.txt).
 
 ## Data and methods
 
@@ -56,27 +56,27 @@ The pipeline compares level and log-linear OLS specifications; checks multicolli
 Python 3.12 is recommended.
 
 ```bash
-git clone https://github.com/LenaWang1299/delinquency-rate-regression-.git
-cd delinquency-rate-regression-
+git clone https://github.com/lenawang1299-tech/delinquency-rate-regression.git
+cd delinquency-rate-regression
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r Requirements.txt
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-The script can be launched from any working directory. It reads from `Data/` and regenerates all files in `Figures/` and `Output/`. A GitHub Actions workflow repeats the same analysis on every push and pull request.
+The script can be launched from any working directory. It reads from `data/` and regenerates all files in `figures/` and `output/`. A GitHub Actions workflow repeats the same analysis on every push and pull request.
 
 ## Repository structure
 
 ```text
 .
-├── Data/                 # Analysis-ready quarterly workbook
-├── Figures/              # Generated exploratory and diagnostic figures
-├── Output/               # Model summaries, tests, and results tables
+├── data/                 # Analysis-ready quarterly workbook
+├── figures/              # Generated exploratory and diagnostic figures
+├── output/               # Model summaries, tests, and results tables
+├── paper/                # Research paper (Markdown and PDF)
 ├── .github/workflows/    # Reproducibility check
 ├── main.py               # End-to-end analysis pipeline
-├── Requirements.txt      # Direct Python dependencies
-├── Determinants of Single-Family Residential Mortgage Delinquency.md
+├── requirements.txt      # Direct Python dependencies
 └── README.md
 ```
 
@@ -90,7 +90,7 @@ The script can be launched from any working directory. It reads from `Data/` and
 | Breusch–Godfrey (4 lags) | p < 0.001 | Reject no serial correlation |
 | Cochrane–Orcutt | ρ̂ ≈ 0.994 | Treated as a robustness diagnostic, not the primary model |
 
-![Autocorrelation diagnostics](Figures/06_autocorrelation_diagnostics.png)
+![Autocorrelation diagnostics](figures/06_autocorrelation_diagnostics.png)
 
 ## Limitations
 
@@ -104,4 +104,6 @@ The script can be launched from any working directory. It reads from `Data/` and
 
 Joan Chong, Lena Wang, Mitchell Brink, and Adelaide Lin — USC ECON 318.
 
-For full motivation, literature review, model interpretation, and references, see the [research paper](Determinants%20of%20Single-Family%20Residential%20Mortgage%20Delinquency.md).
+**Lena Wang's contribution:** cleaned and prepared the dataset, built the regression models, and analyzed the results.
+
+For full motivation, literature review, model interpretation, and references, see the [research paper](paper/mortgage-delinquency-paper.md) ([PDF](paper/mortgage-delinquency-paper.pdf)).

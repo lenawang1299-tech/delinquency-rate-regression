@@ -20,9 +20,9 @@ from statsmodels.stats.stattools import durbin_watson
 # model results.
 # ============================================================
 PROJECT_ROOT = Path(__file__).resolve().parent
-DATA_DIR = PROJECT_ROOT / 'Data'
-FIGURES_DIR = PROJECT_ROOT / 'Figures'
-OUTPUT_DIR = PROJECT_ROOT / 'Output'
+DATA_DIR = PROJECT_ROOT / 'data'
+FIGURES_DIR = PROJECT_ROOT / 'figures'
+OUTPUT_DIR = PROJECT_ROOT / 'output'
 
 FIGURES_DIR.mkdir(exist_ok=True)
 OUTPUT_DIR.mkdir(exist_ok=True)
